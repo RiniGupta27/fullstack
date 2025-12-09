@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hollow Square Star Pattern</title>
+    <style>
+        pre {
+            font-family: monospace;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <h3>Hollow Square Star Pattern</h3>
+    <pre id="pattern"></pre>
+
+    <script>
+        function hollowSquareStar(size) {
+            let pattern = "";
+            for (let i = 1; i <= size; i++) {
+                for (let j = 1; j <= size; j++) {
+                    // Print stars on the border only
+                    if (i === 1 || i === size || j === 1 || j === size) {
+                        pattern += "*";
+                    } else {
+                        pattern += "  "; // Spaces inside the square
+                    }
+                }
+                pattern += "*";
+            }
+            return pattern;
+        }
+
+        const size = 5; // You can change this value
+        document.getElementById("pattern").textContent = hollowSquareStar(size);
+    </script>
+</body>
+</html>

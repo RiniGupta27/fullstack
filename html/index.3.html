@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Call with Promise</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+        #container {
+            border: 2px solid black;
+            height: 200px;
+            width: 200px;
+            margin: 5px auto;
+        }
+        #error {
+            color: red;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h6>API CALL through Promise</h6>
+    <div id="container"></div>
+    <button id="getDataBtn">Get Data</button>
+    <div id="error">Error in loading...</div>
+
+    <script>
+        const api = "https://dummyjson.com/products/1";
+        const button = document.getElementById("getDataBtn");
+        const container = document.getElementById("container");
+        const errorDiv = document.getElementById("error");
+
+        button.addEventListener("click", () => {
+            const myPromise = new Promise((resolve, reject) => {
+                fetch(api)
+                    .then(res => res.json())
+                    .then(info => resolve(info))
+                    .catch(err => reject(err));
+            });
+
+            myPromise
+                .then(data => {
+                    container.innerHTML = `
+                        <p>ID: ${data.id}</p>
+                        <p>Title: ${data.title}</p>
+                        <p>${data.description}</p>
+                    `;
+                    errorDiv.style.display = "none";
+                })
+                .catch(err => {
+                    errorDiv.style.display = "block";
+                    container.innerHTML = "";
+                });
+        });
+    </script>
+</body>
+</html>
